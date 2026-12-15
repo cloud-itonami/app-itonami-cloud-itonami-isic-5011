@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5011
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitypassengerferryoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5011")
+  (:iri-base "https://itonami.cloud/ns/community-passenger-ferry-operations#")
+
+  (class :community-passenger-ferry-operations/VesselCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:community-passenger-ferry-operations/DomainGovernedArtifact])
+    (:primary-key :community-passenger-ferry-operations/entityId)
+    (:required [:community-passenger-ferry-operations/entityId :community-passenger-ferry-operations/certificateNumber :community-passenger-ferry-operations/issuanceDate :community-passenger-ferry-operations/expiryDate :community-passenger-ferry-operations/vesselCapacity :community-passenger-ferry-operations/operationalScope :community-passenger-ferry-operations/isActive])
+    (:invariant "Every FerryVessel must have at least one VesselCertificate with isActive=true and expiryDate in the future before any BookingRecord can be c")
+    (:meaning "Enforces that no ferry vessel may operate scheduled passenger crossings without a currently active VesselCertificate."))
+
+  (class :community-passenger-ferry-operations/FerryVessel
+    (:extends [:kotoba/Resource])
+    (:implements [:community-passenger-ferry-operations/DomainGovernedArtifact])
+    (:primary-key :community-passenger-ferry-operations/entityId)
+    (:required [:community-passenger-ferry-operations/entityId :community-passenger-ferry-operations/vesselName :community-passenger-ferry-operations/imoNumber :community-passenger-ferry-operations/buildYear :community-passenger-ferry-operations/grossTonnage :community-passenger-ferry-operations/homePort :community-passenger-ferry-operations/lastInspectionDate])
+    (:invariant "If a HullInspectionRecord has requiresImmediateAction=true, then a MaintenanceOrder with priority=emergency must exist within 24 hours refer")
+    (:meaning "Ensures that hull inspection findings with requiresImmediateAction=true automatically generate a MaintenanceOrder with priority=emergency."))
+
+  (class :community-passenger-ferry-operations/HullInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-passenger-ferry-operations/DomainGovernedArtifact])
+    (:primary-key :community-passenger-ferry-operations/entityId)
+    (:required [:community-passenger-ferry-operations/entityId :community-passenger-ferry-operations/inspectionDate :community-passenger-ferry-operations/robotId :community-passenger-ferry-operations/corrosionSeverity :community-passenger-ferry-operations/structuralIntegrityScore :community-passenger-ferry-operations/findingsSummary :community-passenger-ferry-operations/requiresImmediateAction])
+    (:invariant "A BookingRecord with isReconciled=false must not have its fareAmount counted toward operator revenue in any financial rollup.")
+    (:meaning "Guards the financial integrity of ferry operations by requiring booking reconciliation before fare revenue is recognized."))
+
+  (class :community-passenger-ferry-operations/MaintenanceOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:community-passenger-ferry-operations/DomainGovernedArtifact])
+    (:primary-key :community-passenger-ferry-operations/entityId)
+    (:required [:community-passenger-ferry-operations/entityId :community-passenger-ferry-operations/orderDate :community-passenger-ferry-operations/scheduledCompletionDate :community-passenger-ferry-operations/estimatedCost :community-passenger-ferry-operations/priority :community-passenger-ferry-operations/isCompleted :community-passenger-ferry-operations/assignedRobotId])
+    (:invariant "An OperatorProfile with isCompliant=false must not have any active BookingRecord or MaintenanceOrder assigned to its fleet vessels.")
+    (:meaning "Prevents non-compliant operators from being assigned to vessel operations or receiving new bookings."))
+
+  (class :community-passenger-ferry-operations/BookingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-passenger-ferry-operations/DomainGovernedArtifact])
+    (:primary-key :community-passenger-ferry-operations/entityId)
+    (:required [:community-passenger-ferry-operations/entityId :community-passenger-ferry-operations/bookingReference :community-passenger-ferry-operations/passengerName :community-passenger-ferry-operations/sailDate :community-passenger-ferry-operations/fareAmount :community-passenger-ferry-operations/isReconciled :community-passenger-ferry-operations/originPort])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A passenger booking or ticket record for a scheduled ferry crossing under community passenger ferry operations."))
+
+  (class :community-passenger-ferry-operations/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:community-passenger-ferry-operations/DomainGovernedArtifact])
+    (:primary-key :community-passenger-ferry-operations/entityId)
+    (:required [:community-passenger-ferry-operations/entityId :community-passenger-ferry-operations/operatorName :community-passenger-ferry-operations/registrationNumber :community-passenger-ferry-operations/certificationLevel :community-passenger-ferry-operations/fleetSize :community-passenger-ferry-operations/activeSince :community-passenger-ferry-operations/isCompliant])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A qualified ferry operator entity holding certification and maintenance history for their fleet under the open business model."))
+
+  (relation :community-passenger-ferry-operations/certifiesVessel
+    (:from :community-passenger-ferry-operations/VesselCertificate)
+    (:to :community-passenger-ferry-operations/FerryVessel)
+    (:foreign-key :community-passenger-ferry-operations/entityId))
+
+  (relation :community-passenger-ferry-operations/inspectsVessel
+    (:from :community-passenger-ferry-operations/HullInspectionRecord)
+    (:to :community-passenger-ferry-operations/FerryVessel)
+    (:foreign-key :community-passenger-ferry-operations/entityId))
+
+  (relation :community-passenger-ferry-operations/triggersMaintenance
+    (:from :community-passenger-ferry-operations/HullInspectionRecord)
+    (:to :community-passenger-ferry-operations/MaintenanceOrder)
+    (:foreign-key :community-passenger-ferry-operations/entityId))
+
+  (relation :community-passenger-ferry-operations/booksOnVessel
+    (:from :community-passenger-ferry-operations/BookingRecord)
+    (:to :community-passenger-ferry-operations/FerryVessel)
+    (:foreign-key :community-passenger-ferry-operations/entityId))
+
+  (relation :community-passenger-ferry-operations/operatesFleet
+    (:from :community-passenger-ferry-operations/OperatorProfile)
+    (:to :community-passenger-ferry-operations/FerryVessel)
+    (:foreign-key :community-passenger-ferry-operations/entityId))
+
+  (action :community-passenger-ferry-operations/issue-vessel-certificate
+    (:target :community-passenger-ferry-operations/VesselCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a new passenger-vessel safety certificate for a ferry vessel, setting issuance date, expiry, and operational scope."))
+
+  (action :community-passenger-ferry-operations/run-robotic-hull-inspection
+    (:target :community-passenger-ferry-operations/HullInspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new hull inspection record by deploying a robotic inspection unit against a vessel and capturing structural findings."))
+
+  (action :community-passenger-ferry-operations/create-maintenance-order
+    (:target :community-passenger-ferry-operations/MaintenanceOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a maintenance work order for a vessel, optionally linked to inspection findings, with priority and scheduling."))
+
+  (action :community-passenger-ferry-operations/reconcile-booking
+    (:target :community-passenger-ferry-operations/BookingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a passenger booking as reconciled in the accounting ledger after fare settlement."))
+
+  (action :community-passenger-ferry-operations/renew-operator-certification
+    (:target :community-passenger-ferry-operations/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renew the maritime safety certification for a ferry operator, updating compliance status and certification level."))
+
+)
