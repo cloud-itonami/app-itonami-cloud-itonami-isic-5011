@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-5011" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-501-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communitypassengerferryoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic5011" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic5011" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Passenger Ferry Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 5011 sea and coastal passenger water transport covering vessel certification, robotics-assisted hull inspection, maintenance scheduling, and booking reconciliation for communit" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-passenger-ferry-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-5011 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-5011: cloud-itonami-5011" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic5011ToRepositoryAnchor",
+    "fromObject": "Isic5011SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic5011ToCanonicalParent",
+    "fromObject": "Isic5011SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-5011-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "VesselCertificate": "entityId",
-  "FerryVessel": "entityId",
-  "HullInspectionRecord": "entityId",
-  "MaintenanceOrder": "entityId",
-  "BookingRecord": "entityId",
-  "OperatorProfile": "entityId"
+  "Isic5011SchemeEntry": "schemeEntryId",
+  "Isic5011ConceptNode": "conceptNodeId",
+  "Isic5011CrosswalkEdge": "crosswalkEdgeId",
+  "Isic5011Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "issue-vessel-certificate": {
-    "objectType": "VesselCertificate",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic5011SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-robotic-hull-inspection": {
-    "objectType": "HullInspectionRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic5011ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "create-maintenance-order": {
-    "objectType": "MaintenanceOrder",
-    "primaryKey": "entityId"
-  },
-  "reconcile-booking": {
-    "objectType": "BookingRecord",
-    "primaryKey": "entityId"
-  },
-  "renew-operator-certification": {
-    "objectType": "OperatorProfile",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic5011CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

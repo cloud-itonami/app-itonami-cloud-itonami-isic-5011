@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FerryVessel } from './FerryVessel.js';
+import type { Isic5011SchemeEntry } from './Isic5011SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BookingRecord {
+export namespace Isic5011Receipt {
   export type PropertyKeys =
-    | 'bookingReference'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'fareAmount'
     | 'governanceStatus'
-    | 'isReconciled'
-    | 'originPort'
-    | 'passengerName'
-    | 'sailDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly bookingsOnVessel: FerryVessel.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5011SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,9 @@ export namespace BookingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FareAmount'
-     */
-    readonly fareAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +70,39 @@ export namespace BookingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsReconciled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReconciled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginPort'
+     *   display name: 'ReceiptId'
      */
-    readonly originPort: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PassengerName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly passengerName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SailDate'
+     *   display name: 'RootCid'
      */
-    readonly sailDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace BookingRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BookingRecord, BookingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5011Receipt, Isic5011Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookingRecord.Props = keyof BookingRecord.Props,
-  > = $Osdk.Instance<BookingRecord, OPTIONS, K>;
+    K extends keyof Isic5011Receipt.Props = keyof Isic5011Receipt.Props,
+  > = $Osdk.Instance<Isic5011Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookingRecord.Props = keyof BookingRecord.Props,
+    K extends keyof Isic5011Receipt.Props = keyof Isic5011Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BookingRecord extends $ObjectTypeDefinition {
+export interface Isic5011Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BookingRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5011Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BookingRecord.ObjectSet;
-    props: BookingRecord.Props;
-    linksType: BookingRecord.Links;
-    strictProps: BookingRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BookingRecord';
-    description: 'A passenger booking or ticket record for a scheduled ferry crossing under community passenger ferry operations.';
-    displayName: 'Booking Record';
+    objectSet: Isic5011Receipt.ObjectSet;
+    props: Isic5011Receipt.Props;
+    linksType: Isic5011Receipt.Links;
+    strictProps: Isic5011Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5011Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5011.';
+    displayName: 'ISIC-5011 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface BookingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bookingsOnVessel: $ObjectMetadata.Link<FerryVessel, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic5011SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingReference'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,9 @@ export interface BookingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FareAmount'
-       */
-      fareAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +205,39 @@ export interface BookingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReconciled'
+       *   display name: 'OntologyVerificationState'
        */
-      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginPort'
+       *   display name: 'ReceiptId'
        */
-      originPort: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassengerName'
+       *   display name: 'RepositoryAnchorId'
        */
-      passengerName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SailDate'
+       *   display name: 'RootCid'
        */
-      sailDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface BookingRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BookingRecord';
+    rid: 'ri.Isic5011Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BookingRecord = {
+export const Isic5011Receipt = {
   type: 'object',
-  apiName: 'BookingRecord',
+  apiName: 'Isic5011Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BookingRecord',
+    rid: 'ri.Isic5011Receipt',
   },
-} satisfies BookingRecord & { internalDoNotUseMetadata: { rid: string } } as BookingRecord;
+} satisfies Isic5011Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5011Receipt;

@@ -1,5 +1,3 @@
-export { createMaintenanceOrder } from './actions/createMaintenanceOrder.js';
-export { issueVesselCertificate } from './actions/issueVesselCertificate.js';
-export { reconcileBooking } from './actions/reconcileBooking.js';
-export { renewOperatorCertification } from './actions/renewOperatorCertification.js';
-export { runRoboticHullInspection } from './actions/runRoboticHullInspection.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
